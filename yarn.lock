@@ -86,10 +86,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@local-hosting/airlink@workspace:.":
+"@local-hosting/airframe@portal:../airframe::locator=%40local-hosting%2Fcomms%40workspace%3A.":
   version: 0.0.0-use.local
-  resolution: "@local-hosting/airlink@workspace:."
+  resolution: "@local-hosting/airframe@portal:../airframe::locator=%40local-hosting%2Fcomms%40workspace%3A."
+  peerDependencies:
+    "@local-hosting/airlink": 0.3.0
+  peerDependenciesMeta:
+    "@local-hosting/airlink":
+      optional: true
+  languageName: node
+  linkType: soft
+
+"@local-hosting/comms@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "@local-hosting/comms@workspace:."
   dependencies:
+    "@local-hosting/airframe": "portal:../airframe"
+    "@local-hosting/composer": "portal:../composer"
     "@tailwindcss/vite": "npm:^4.1.17"
     "@types/node": "npm:^22.13.10"
     ajv: "npm:^8.17.1"
@@ -101,6 +114,17 @@ __metadata:
     vite: "npm:^8.3.8"
     vitest: "npm:^5.1.1"
   languageName: unknown
+  linkType: soft
+
+"@local-hosting/composer@portal:../composer::locator=%40local-hosting%2Fcomms%40workspace%3A.":
+  version: 0.0.0-use.local
+  resolution: "@local-hosting/composer@portal:../composer::locator=%40local-hosting%2Fcomms%40workspace%3A."
+  dependencies:
+    js-yaml: "npm:^4.1.0"
+    yaml: "npm:^2.7.0"
+  peerDependencies:
+    "@local-hosting/airframe": "*"
+  languageName: node
   linkType: soft
 
 "@napi-rs/wasm-runtime@npm:^1.2.2":
@@ -1260,5 +1284,14 @@ __metadata:
   version: 5.0.0
   resolution: "yallist@npm:5.0.0"
   checksum: 10c0/a499c81ce6d4a1d260d4ea0f6d49ab4da09681e32c3f0472dee16667ed69d01dae63a3b81745a24bd78476ec4fcf856114cb4896ace738e01da34b2c42235416
+  languageName: node
+  linkType: hard
+
+"yaml@npm:^2.7.0":
+  version: 2.9.1
+  resolution: "yaml@npm:2.9.1"
+  bin:
+    yaml: bin.mjs
+  checksum: 10c0/9d06676ef02b89559a8b10a71882bd2cdae81e8393dc8dbc871615c3259475d9609ad973d19cb3c9e71e72d6206e3d1e7aa241c7e55f3d16fd2e77db305827d6
   languageName: node
   linkType: hard
