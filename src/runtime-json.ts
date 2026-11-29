@@ -12,7 +12,7 @@ export function readDistJson<T>(filename: string): T {
     const code = err && typeof err === 'object' && 'code' in err ? String(err.code) : ''
     if (code === 'ENOENT') {
       throw new Error(
-        `missing ${filename} beside comms dist — run: yarn workspace @local-hosting/comms build`,
+        `missing ${filename} beside airlink dist — run: yarn build in the airlink repo`,
         { cause: err },
       )
     }

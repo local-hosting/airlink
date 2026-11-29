@@ -16,12 +16,12 @@
 }
 
 html,
-body.comms-link-sim {
+body.airlink-link-sim {
   height: 100%;
   max-height: 100dvh;
 }
 
-body.comms-link-sim {
+body.airlink-link-sim {
   margin: 0;
   overflow: hidden;
   color: var(--sim-ink);
@@ -104,11 +104,11 @@ body.comms-link-sim {
   padding: 1rem;
 }
 
-body.comms-link-sim[data-link='meshtastic'] {
+body.airlink-link-sim[data-link='meshtastic'] {
   --link-accent: var(--accent-mesh);
 }
 
-body.comms-link-sim[data-link='bluetooth'] {
+body.airlink-link-sim[data-link='bluetooth'] {
   --link-accent: var(--accent-ble);
 }
 
