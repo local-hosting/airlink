@@ -86,9 +86,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@local-hosting/airframe@portal:../airframe::locator=%40local-hosting%2Fcomms%40workspace%3A.":
+"@local-hosting/airframe@portal:../airframe::locator=%40local-hosting%2Fairlink%40workspace%3A.":
   version: 0.0.0-use.local
-  resolution: "@local-hosting/airframe@portal:../airframe::locator=%40local-hosting%2Fcomms%40workspace%3A."
+  resolution: "@local-hosting/airframe@portal:../airframe::locator=%40local-hosting%2Fairlink%40workspace%3A."
   peerDependencies:
     "@local-hosting/airlink": 0.3.0
   peerDependenciesMeta:
@@ -97,9 +97,9 @@ __metadata:
   languageName: node
   linkType: soft
 
-"@local-hosting/comms@workspace:.":
+"@local-hosting/airlink@workspace:.":
   version: 0.0.0-use.local
-  resolution: "@local-hosting/comms@workspace:."
+  resolution: "@local-hosting/airlink@workspace:."
   dependencies:
     "@local-hosting/airframe": "portal:../airframe"
     "@local-hosting/composer": "portal:../composer"
@@ -116,9 +116,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@local-hosting/composer@portal:../composer::locator=%40local-hosting%2Fcomms%40workspace%3A.":
+"@local-hosting/composer@portal:../composer::locator=%40local-hosting%2Fairlink%40workspace%3A.":
   version: 0.0.0-use.local
-  resolution: "@local-hosting/composer@portal:../composer::locator=%40local-hosting%2Fcomms%40workspace%3A."
+  resolution: "@local-hosting/composer@portal:../composer::locator=%40local-hosting%2Fairlink%40workspace%3A."
   dependencies:
     js-yaml: "npm:^4.1.0"
     yaml: "npm:^2.7.0"
