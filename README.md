@@ -57,11 +57,11 @@ Overlay **zeros** on bitrate/range inherit the bearer; overlay payload `typical:
 
 Pack bytes only on constrained bearers — no UTF-8 narrative on production thin profiles:
 
-1. `loadPack(mode)` → `Vocabulary` (`@local-hosting/vocab`) or host-held `vocab_tip`
-2. `composeFromVocabulary` / `composeIntentToCompact` → `CompactFrame` (`@local-hosting/compose`)
+1. `loadPack(mode)` → `Vocabulary` (`@local-hosting/composer`) or host-held `vocab_tip`
+2. `composeFromVocabulary` / `composeIntentToCompact` → `CompactFrame` (`@local-hosting/composer`)
 3. `encodeIntentPackedBytes` | `encodeCodesPackedBytes` (`@local-hosting/frames`)
 4. `planFrame(bearerId, payloadBytes, overlay?)` → `preferEncode: 'packed'`, `fitsTypical`
-5. Optional orchestration: `@local-hosting/compose/thin` → **`thinPrepare`**
+5. Optional orchestration: `@local-hosting/composer/thin` → **`thinPrepare`**
 
 `encodeThinFrame(frame, bearerId)` in **`@local-hosting/frames/link`** encodes then **fails closed** when `preferEncode !== 'packed'` or `!fitsTypical` (use `allowFatHeal` / queue fat sync instead of sending prose).
 

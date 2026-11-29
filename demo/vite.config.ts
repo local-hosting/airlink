@@ -17,7 +17,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@local-hosting/compose': path.resolve(commsRoot, '../compose/dist/index.js'),
+      '@local-hosting/composer': path.resolve(commsRoot, '../composer/dist/index.js'),
       '@local-hosting/frames': path.resolve(commsRoot, '../frames/dist/core.js'),
     },
   },
