@@ -1,12 +1,8 @@
 {
-  "name": "@local-hosting/airlink",
+  "name": "@local-hosting/comms",
   "packageManager": "yarn@4.18.1",
   "version": "0.3.0",
-  "description": "Bearer catalog and link planning (payload, bitrate, range) for airframe and modeler.",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/local-hosting/airlink.git"
-  },
+  "description": "Comms bearer catalog (payload, bitrate, range, ops) for frames and modeler.",
   "type": "module",
   "license": "MPL-2.0",
   "private": true,
@@ -54,9 +50,11 @@
     "prepare": "yarn build",
     "ci": "yarn validate && yarn build && yarn test",
     "demo": "vite --config demo/vite.config.ts",
-    "predemo": "yarn build"
+    "predemo": "yarn build && yarn --cwd ../airframe build && yarn --cwd ../composer build"
   },
   "devDependencies": {
+    "@local-hosting/airframe": "portal:../airframe",
+    "@local-hosting/composer": "portal:../composer",
     "@tailwindcss/vite": "^4.1.17",
     "@types/node": "^22.13.10",
     "ajv": "^8.17.1",

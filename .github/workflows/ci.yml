@@ -1,8 +1,8 @@
-# Self-contained CI (this repo only)
+# Self-contained CI — build airlink before airframe /link peer
 name: ci
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
 
 permissions:
@@ -22,6 +22,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: stack/airlink
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/airframe
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
+          ref: dev
+          path: stack/airframe
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/composer
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
+          ref: dev
+          path: stack/composer
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
@@ -30,4 +42,22 @@ jobs:
       - working-directory: stack/airlink
         run: yarn install --immutable
       - working-directory: stack/airlink
+        env:
+          YARN_ENABLE_SCRIPTS: "true"
+        run: yarn build
+      - working-directory: stack/airframe
+        run: yarn install --immutable
+      - working-directory: stack/airframe
+        env:
+          YARN_ENABLE_SCRIPTS: "true"
+        run: yarn build
+      - working-directory: stack/composer
+        run: yarn install --immutable
+      - working-directory: stack/composer
+        env:
+          YARN_ENABLE_SCRIPTS: "true"
+        run: yarn build
+      - working-directory: stack/airlink
+        env:
+          YARN_ENABLE_SCRIPTS: "true"
         run: yarn ci
