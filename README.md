@@ -24,9 +24,9 @@ yarn test
 yarn demo    # comms link simulator (bearer dropdown, budget meter) — not the frames wire demo
 ```
 
-From the workspace root, use `yarn workspace @local-hosting/comms <script>` instead. Requires sibling **frames** and **compose** workspaces for `predemo`.
+From the `local-hosting/` folder, run `yarn` in this repo. For the link demo (`yarn demo`), build sibling **airframe** and **composer** first (`yarn ci` in each).
 
-The **frames** wire notebook demo is separate: `yarn workspace @local-hosting/airframe dev` from the workspace root.
+The **airframe** wire notebook demo is separate: `yarn workspace @local-hosting/airframe dev` from the workspace root.
 
 `validate` runs JSON Schema (AJV), tags/stack rules, and **planning semantics** (bearer non-zero typicals; overlay inherit zeros; MSS `rangeNotes`; optional `specRefs` / directional payloads).
 
