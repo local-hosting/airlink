@@ -1,4 +1,4 @@
-# Self-contained CI (this repo only)
+# Toolchain aligned with local-hosting/workspace tooling/toolchain.json
 name: ci
 on:
   push:
@@ -21,13 +21,53 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: stack/airlink
+          repository: local-hosting/workspace
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
+          path: ws
+      - uses: actions/checkout@v4
+        with:
+          path: ws/comms
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/frames
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
+          path: ws/frames
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/composer
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
+          path: ws/composer
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/ai-local
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
+          path: ws/ai-local
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/stack-runtime
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
+          path: ws/stack-runtime
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/spool
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
+          path: ws/spool
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/geokit
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
+          path: ws/geokit
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/geotypes
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
+          path: ws/geotypes
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
       - name: Enable Yarn
         run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
-      - working-directory: stack/airlink
+      - working-directory: ws
         run: yarn install --immutable
-      - working-directory: stack/airlink
-        run: yarn ci
+      - working-directory: ws
+        run: yarn workspace @local-hosting/comms ci

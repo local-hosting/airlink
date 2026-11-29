@@ -8,7 +8,7 @@ import type {
   BearerProfile,
   CommsProfile,
 } from '../../dist/types/comms-profile.js'
-import { composeWords } from '@local-hosting/compose'
+import { composeWords } from '@local-hosting/composer'
 import {
   FRAME_ILLOCUTIONS,
   SYMBOL_INTENT,
