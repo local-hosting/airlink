@@ -8,7 +8,7 @@ import type {
   BearerProfile,
   CommsProfile,
 } from '../../dist/types/comms-profile.js'
-import { composeWords } from '@local-hosting/composer'
+import { composeWords } from '@local-hosting/compose'
 import {
   FRAME_ILLOCUTIONS,
   SYMBOL_INTENT,
@@ -406,7 +406,7 @@ app.innerHTML = `
   <div class="app-shell">
     <header class="link-banner">
       <div class="banner-lead">
-        <p class="app-eyebrow">@local-hosting/comms</p>
+        <p class="app-eyebrow">@local-hosting/airlink</p>
         <h1 class="app-title">Link simulator</h1>
         <p id="link-banner-text" class="banner-desc" aria-live="polite"></p>
       </div>
@@ -648,7 +648,7 @@ function renderBanner(): void {
   }
   if (!profile) {
     linkBannerText.textContent =
-      'Bearer profiles not loaded — run yarn build in comms, then restart the demo.'
+      'Bearer profiles not loaded — run yarn build in airlink, then restart the demo.'
     return
   }
   const sAndF = profile.ops?.storeAndForward ? 'Store-and-forward on this bearer.' : ''

@@ -1,8 +1,12 @@
 {
-  "name": "@local-hosting/comms",
+  "name": "@local-hosting/airlink",
   "packageManager": "yarn@4.18.1",
   "version": "0.3.0",
-  "description": "Comms bearer catalog (payload, bitrate, range, ops) for frames and modeler.",
+  "description": "Bearer catalog and link planning (payload, bitrate, range) for airframe and modeler.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/local-hosting/airlink.git"
+  },
   "type": "module",
   "license": "MPL-2.0",
   "private": true,

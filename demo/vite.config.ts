@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 const demoRoot = path.dirname(fileURLToPath(import.meta.url))
-const commsRoot = path.resolve(demoRoot, '..')
+const airlinkRoot = path.resolve(demoRoot, '..')
 
 export default defineConfig({
   root: demoRoot,
@@ -15,9 +15,15 @@ export default defineConfig({
   optimizeDeps: {
     include: ['buffer'],
   },
+  resolve: {
+    alias: {
+      '@local-hosting/compose': path.resolve(airlinkRoot, '../composer/dist/index.js'),
+      '@local-hosting/airframe': path.resolve(airlinkRoot, '../airframe/dist/core.js'),
+    },
+  },
   server: {
     fs: {
-      allow: [commsRoot],
+      allow: [airlinkRoot, path.resolve(airlinkRoot, '..')],
     },
   },
 })

@@ -1,6 +1,6 @@
-# `@local-hosting/comms`
+# `@local-hosting/airlink`
 
-Catalog of **communication bearers** (not hyperlinks): RF, wired, and logical transports with planning envelopes for **frames** and future modeler tooling.
+Catalog of **communication bearers** (not hyperlinks): RF, wired, and logical transports with planning envelopes for **airframe** and future modeler tooling.
 
 Every profile id must appear in at least one tag (`profiles/tags.yml`).
 
@@ -15,18 +15,18 @@ corepack enable && corepack prepare yarn@4.18.1 --activate   # once per machine 
 node .yarn/releases/yarn-4.18.1.cjs install
 ```
 
-If Yarn errors on `YARN_NPM_AUTH_TOKEN`, your `~/.yarnrc.yml` may still require it (comms only needs public npm). Either export a token for the full workspace (`export YARN_NPM_AUTH_TOKEN="$(gh auth token)"`) or use the same optional form in `~/.yarnrc.yml` as the workspace root: `npmAuthToken: "${YARN_NPM_AUTH_TOKEN-}"`.
+If Yarn errors on `YARN_NPM_AUTH_TOKEN`, your `~/.yarnrc.yml` may still require it (airlink only needs public npm). Either export a token (`export YARN_NPM_AUTH_TOKEN="$(gh auth token)"`) when installing sibling `@local-hosting/*` packages, or use the optional form in `~/.yarnrc.yml`: `npmAuthToken: "${YARN_NPM_AUTH_TOKEN-}"`.
 
 ```bash
 yarn validate
 yarn build
 yarn test
-yarn demo    # comms link simulator (bearer dropdown, budget meter) — not the frames wire demo
+yarn demo    # airlink simulator (bearer dropdown, budget meter) — not the airframe wire demo
 ```
 
-From the `local-hosting/` folder, run `yarn` in this repo. For the link demo (`yarn demo`), build sibling **airframe** and **composer** first (`yarn ci` in each).
+From this repo: `yarn <script>` (or `node .yarn/releases/yarn-4.18.1.cjs <script>`). `predemo` is `yarn build` only; the demo resolves **compose** / **airframe** via sibling paths when you run `yarn demo` next to those clones.
 
-The **airframe** wire notebook demo is separate: `yarn workspace @local-hosting/airframe dev` from the workspace root.
+The **airframe** wire demo lives in the **airframe** repo: `yarn dev` there.
 
 `validate` runs JSON Schema (AJV), tags/stack rules, and **planning semantics** (bearer non-zero typicals; overlay inherit zeros; MSS `rangeNotes`; optional `specRefs` / directional payloads).
 
@@ -38,30 +38,30 @@ import {
   planStack,
   resolveStackDefault,
   getDefaultLinkRegistry,
-} from '@local-hosting/comms'
+} from '@local-hosting/airlink'
 ```
 
-`getDefaultLinkRegistry()` loads `dist/catalog.json` on **first use** (after `comms build`). **`planBearer`**, **`planStack`**, and **`resolveStackDefault`** live here — canonical link planning (not in frames).
+`getDefaultLinkRegistry()` loads `dist/catalog.json` on **first use** (after `airlink build`). **`planBearer`**, **`planStack`**, and **`resolveStackDefault`** live here — canonical link planning (not in airframe).
 
 ### Stack planning
 
 Overlay **zeros** on bitrate/range inherit the bearer; overlay payload `typical: 0` inherits fully, otherwise `min(bearer, overlay)` caps apply. `resolveStackDefault` enforces overlay ↔ bearer rules from the built stack index.
 
-### Frames integration
+### Airframe integration
 
-- **`@local-hosting/airframe/core`** — codecs only; no comms catalog load.
-- **`@local-hosting/airframe`** / **`./core`** — codecs only; comms not required.
-- **`@local-hosting/airframe/link`** — optional comms peer; **`planFrame`**, **`forLink`**, **`preferEncodeFor`**, **`encodeThinFrame`** (comms planning + packed vs text). Registry and stacks: **`@local-hosting/comms`**.
+- **`@local-hosting/airframe/core`** — codecs only; no airlink catalog load.
+- **`@local-hosting/airframe`** / **`./core`** — codecs only; airlink not required.
+- **`@local-hosting/airframe/link`** — optional airlink peer; **`planFrame`**, **`forLink`**, **`preferEncodeFor`**, **`encodeThinFrame`** (link planning + packed vs text). Registry and stacks: **`@local-hosting/airlink`**.
 
 ### Thin producer path (normative)
 
 Pack bytes only on constrained bearers — no UTF-8 narrative on production thin profiles:
 
-1. `loadPack(mode)` → `Vocabulary` (`@local-hosting/composer`) or host-held `vocab_tip`
-2. `composeFromVocabulary` / `composeIntentToCompact` → `CompactFrame` (`@local-hosting/composer`)
+1. `loadPack(mode)` → `Vocabulary` (`@local-hosting/vocab`) or host-held `vocab_tip`
+2. `composeFromVocabulary` / `composeIntentToCompact` → `CompactFrame` (`@local-hosting/compose`)
 3. `encodeIntentPackedBytes` | `encodeCodesPackedBytes` (`@local-hosting/airframe`)
 4. `planFrame(bearerId, payloadBytes, overlay?)` → `preferEncode: 'packed'`, `fitsTypical`
-5. Optional orchestration: `@local-hosting/composer/thin` → **`thinPrepare`**
+5. Optional orchestration: `@local-hosting/compose/thin` → **`thinPrepare`**
 
 `encodeThinFrame(frame, bearerId)` in **`@local-hosting/airframe/link`** encodes then **fails closed** when `preferEncode !== 'packed'` or `!fitsTypical` (use `allowFatHeal` / queue fat sync instead of sending prose).
 
