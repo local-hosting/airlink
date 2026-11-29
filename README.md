@@ -1,6 +1,8 @@
-# `@local-hosting/comms`
+# `@local-hosting/airlink`
 
-Catalog of **communication bearers** (not hyperlinks): RF, wired, and logical transports with planning envelopes for **frames** and future modeler tooling.
+**Repo:** [local-hosting/airlink](https://github.com/local-hosting/airlink)
+
+Catalog of **communication bearers** (RF, wired, logical transports) with planning envelopes for **`@local-hosting/airframe`** and downstream tooling.
 
 Every profile id must appear in at least one tag (`profiles/tags.yml`).
 
@@ -8,29 +10,19 @@ Every profile id must appear in at least one tag (`profiles/tags.yml`).
 
 ## Commands
 
-Uses **Yarn 4.18.1** (`packageManager`). If global `yarn` is still 1.x (common with Homebrew), enable Corepack or call the pinned binary:
+Yarn 4 via `packageManager` in `package.json` (`corepack enable` if needed). For `predemo` / `demo`, check out sibling **`composer`** and **`airframe`** next to this repo.
 
 ```bash
-corepack enable && corepack prepare yarn@4.18.1 --activate   # once per machine (brew install corepack if needed)
-node .yarn/releases/yarn-4.18.1.cjs install
+yarn install
+yarn ci
+yarn demo          # bearer dropdown + budget meter (this repo)
 ```
 
-If Yarn errors on `YARN_NPM_AUTH_TOKEN`, your `~/.yarnrc.yml` may still require it (comms only needs public npm). Either export a token for the full workspace (`export YARN_NPM_AUTH_TOKEN="$(gh auth token)"`) or use the same optional form in `~/.yarnrc.yml` as the workspace root: `npmAuthToken: "${YARN_NPM_AUTH_TOKEN-}"`.
+Airframe’s wire notebook demo: `yarn dev` in **`airframe`**.
 
-```bash
-yarn validate
-yarn build
-yarn test
-yarn demo    # comms link simulator (bearer dropdown, budget meter) — not the frames wire demo
-```
+`validate` runs JSON Schema (AJV), tags/stack rules, and planning semantics (bearer non-zero typicals; overlay inherit zeros; MSS `rangeNotes`; optional `specRefs` / directional payloads).
 
-From the workspace root, use `yarn workspace @local-hosting/comms <script>` instead. Requires sibling **frames** and **compose** workspaces for `predemo`.
-
-The **frames** wire notebook demo is separate: `yarn workspace @local-hosting/frames dev` from the workspace root.
-
-`validate` runs JSON Schema (AJV), tags/stack rules, and **planning semantics** (bearer non-zero typicals; overlay inherit zeros; MSS `rangeNotes`; optional `specRefs` / directional payloads).
-
-### Link planning API (canonical)
+### Link planning API
 
 ```ts
 import {
@@ -38,20 +30,19 @@ import {
   planStack,
   resolveStackDefault,
   getDefaultLinkRegistry,
-} from '@local-hosting/comms'
+} from '@local-hosting/airlink'
 ```
 
-`getDefaultLinkRegistry()` loads `dist/catalog.json` on **first use** (after `comms build`). **`planBearer`**, **`planStack`**, and **`resolveStackDefault`** live here — canonical link planning (not in frames).
+`getDefaultLinkRegistry()` loads `dist/catalog.json` on first use (after `yarn build`). **`planBearer`**, **`planStack`**, and **`resolveStackDefault`** are canonical here — not in airframe.
 
 ### Stack planning
 
-Overlay **zeros** on bitrate/range inherit the bearer; overlay payload `typical: 0` inherits fully, otherwise `min(bearer, overlay)` caps apply. `resolveStackDefault` enforces overlay ↔ bearer rules from the built stack index.
+Overlay zeros on bitrate/range inherit the bearer; overlay payload `typical: 0` inherits fully, otherwise `min(bearer, overlay)` caps apply. `resolveStackDefault` enforces overlay ↔ bearer rules from the built stack index.
 
-### Frames integration
+### Airframe integration
 
-- **`@local-hosting/frames/core`** — codecs only; no comms catalog load.
-- **`@local-hosting/frames`** / **`./core`** — codecs only; comms not required.
-- **`@local-hosting/frames/link`** — optional comms peer; **`planFrame`**, **`forLink`**, **`preferEncodeFor`**, **`encodeThinFrame`** (comms planning + packed vs text). Registry and stacks: **`@local-hosting/comms`**.
+- **`@local-hosting/airframe`** / **`./core`** — codecs only; airlink not required.
+- **`@local-hosting/airframe/link`** — optional **`@local-hosting/airlink`** peer; **`planFrame`**, **`forLink`**, **`preferEncodeFor`**, **`encodeThinFrame`**.
 
 ### Thin producer path (normative)
 
@@ -59,11 +50,11 @@ Pack bytes only on constrained bearers — no UTF-8 narrative on production thin
 
 1. `loadPack(mode)` → `Vocabulary` (`@local-hosting/composer`) or host-held `vocab_tip`
 2. `composeFromVocabulary` / `composeIntentToCompact` → `CompactFrame` (`@local-hosting/composer`)
-3. `encodeIntentPackedBytes` | `encodeCodesPackedBytes` (`@local-hosting/frames`)
+3. `encodeIntentPackedBytes` | `encodeCodesPackedBytes` (`@local-hosting/airframe`)
 4. `planFrame(bearerId, payloadBytes, overlay?)` → `preferEncode: 'packed'`, `fitsTypical`
 5. Optional orchestration: `@local-hosting/composer/thin` → **`thinPrepare`**
 
-`encodeThinFrame(frame, bearerId)` in **`@local-hosting/frames/link`** encodes then **fails closed** when `preferEncode !== 'packed'` or `!fitsTypical` (use `allowFatHeal` / queue fat sync instead of sending prose).
+`encodeThinFrame(frame, bearerId)` in **`@local-hosting/airframe/link`** encodes then **fails closed** when `preferEncode !== 'packed'` or `!fitsTypical` (use `allowFatHeal` / queue fat sync instead of sending prose).
 
 ## Sources & references
 
@@ -89,8 +80,6 @@ Numbers in this catalog are **planning envelopes**, not operator SLAs. When you 
 | modbus-tcp | [Modbus Messaging Implementation Guide](https://modbus.org/docs/Modbus_Messaging_Implementation_Guide_V1_0b.pdf) |
 
 ### Planning review (envelope tuning; extend with `specRefs` as needed)
-
-These informed caps and notes on profiles that do not yet carry their own `specRefs`:
 
 | Topic | Used for | Reference |
 |-------|----------|-----------|
