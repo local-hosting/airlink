@@ -15,15 +15,9 @@ export default defineConfig({
   optimizeDeps: {
     include: ['buffer'],
   },
-  resolve: {
-    alias: {
-      '@local-hosting/compose': path.resolve(commsRoot, '../compose/dist/index.js'),
-      '@local-hosting/frames': path.resolve(commsRoot, '../frames/dist/core.js'),
-    },
-  },
   server: {
     fs: {
-      allow: [commsRoot, path.resolve(commsRoot, '..')],
+      allow: [commsRoot],
     },
   },
 })
