@@ -1,4 +1,4 @@
-# Self-contained CI — portal siblings under stack/
+# Self-contained CI — build airlink before airframe /link peer
 name: ci
 on:
   push:
@@ -39,20 +39,24 @@ jobs:
           node-version: ${{ env.TOOLCHAIN_NODE }}
       - name: Enable Yarn
         run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
-      - working-directory: stack/airframe
-        run: yarn install --immutable
-      - working-directory: stack/airframe
-        env:
-          YARN_ENABLE_SCRIPTS: "true"
-        run: yarn build
-      - working-directory: stack/composer
-        run: yarn install --immutable
-      - working-directory: stack/composer
-        env:
-          YARN_ENABLE_SCRIPTS: "true"
-        run: yarn build
       - working-directory: stack/airlink
         run: yarn install --immutable
+      - working-directory: stack/airlink
+        env:
+          YARN_ENABLE_SCRIPTS: "true"
+        run: yarn build
+      - working-directory: stack/airframe
+        run: yarn install --immutable
+      - working-directory: stack/airframe
+        env:
+          YARN_ENABLE_SCRIPTS: "true"
+        run: yarn build
+      - working-directory: stack/composer
+        run: yarn install --immutable
+      - working-directory: stack/composer
+        env:
+          YARN_ENABLE_SCRIPTS: "true"
+        run: yarn build
       - working-directory: stack/airlink
         env:
           YARN_ENABLE_SCRIPTS: "true"
