@@ -8,7 +8,7 @@ import type {
   BearerProfile,
   CommsProfile,
 } from '../../dist/types/comms-profile.js'
-import { composeWords } from '@local-hosting/compose'
+import { composeWords } from '@local-hosting/composer'
 import {
   FRAME_ILLOCUTIONS,
   SYMBOL_INTENT,
@@ -31,7 +31,7 @@ import {
   type CompactFrame,
   type LabelMap,
   type SymbolTableEntry,
-} from '@local-hosting/frames'
+} from '@local-hosting/airframe'
 import './style.css'
 
 function preferEncodeFor(

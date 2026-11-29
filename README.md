@@ -24,9 +24,9 @@ yarn test
 yarn demo    # comms link simulator (bearer dropdown, budget meter) — not the frames wire demo
 ```
 
-From the workspace root, use `yarn workspace @local-hosting/comms <script>` instead. Requires sibling **frames** and **compose** workspaces for `predemo`.
+From the `local-hosting/` folder, run `yarn` in this repo. For the link demo (`yarn demo`), build sibling **airframe** and **composer** first (`yarn ci` in each).
 
-The **frames** wire notebook demo is separate: `yarn workspace @local-hosting/frames dev` from the workspace root.
+The **airframe** wire notebook demo is separate: `yarn workspace @local-hosting/airframe dev` from the workspace root.
 
 `validate` runs JSON Schema (AJV), tags/stack rules, and **planning semantics** (bearer non-zero typicals; overlay inherit zeros; MSS `rangeNotes`; optional `specRefs` / directional payloads).
 
@@ -49,21 +49,21 @@ Overlay **zeros** on bitrate/range inherit the bearer; overlay payload `typical:
 
 ### Frames integration
 
-- **`@local-hosting/frames/core`** — codecs only; no comms catalog load.
-- **`@local-hosting/frames`** / **`./core`** — codecs only; comms not required.
-- **`@local-hosting/frames/link`** — optional comms peer; **`planFrame`**, **`forLink`**, **`preferEncodeFor`**, **`encodeThinFrame`** (comms planning + packed vs text). Registry and stacks: **`@local-hosting/comms`**.
+- **`@local-hosting/airframe/core`** — codecs only; no comms catalog load.
+- **`@local-hosting/airframe`** / **`./core`** — codecs only; comms not required.
+- **`@local-hosting/airframe/link`** — optional comms peer; **`planFrame`**, **`forLink`**, **`preferEncodeFor`**, **`encodeThinFrame`** (comms planning + packed vs text). Registry and stacks: **`@local-hosting/comms`**.
 
 ### Thin producer path (normative)
 
 Pack bytes only on constrained bearers — no UTF-8 narrative on production thin profiles:
 
-1. `loadPack(mode)` → `Vocabulary` (`@local-hosting/vocab`) or host-held `vocab_tip`
-2. `composeFromVocabulary` / `composeIntentToCompact` → `CompactFrame` (`@local-hosting/compose`)
-3. `encodeIntentPackedBytes` | `encodeCodesPackedBytes` (`@local-hosting/frames`)
+1. `loadPack(mode)` → `Vocabulary` (`@local-hosting/composer`) or host-held `vocab_tip`
+2. `composeFromVocabulary` / `composeIntentToCompact` → `CompactFrame` (`@local-hosting/composer`)
+3. `encodeIntentPackedBytes` | `encodeCodesPackedBytes` (`@local-hosting/airframe`)
 4. `planFrame(bearerId, payloadBytes, overlay?)` → `preferEncode: 'packed'`, `fitsTypical`
-5. Optional orchestration: `@local-hosting/compose/thin` → **`thinPrepare`**
+5. Optional orchestration: `@local-hosting/composer/thin` → **`thinPrepare`**
 
-`encodeThinFrame(frame, bearerId)` in **`@local-hosting/frames/link`** encodes then **fails closed** when `preferEncode !== 'packed'` or `!fitsTypical` (use `allowFatHeal` / queue fat sync instead of sending prose).
+`encodeThinFrame(frame, bearerId)` in **`@local-hosting/airframe/link`** encodes then **fails closed** when `preferEncode !== 'packed'` or `!fitsTypical` (use `allowFatHeal` / queue fat sync instead of sending prose).
 
 ## Sources & references
 
