@@ -10,7 +10,7 @@ Every profile id must appear in at least one tag (`profiles/tags.yml`).
 
 ## Commands
 
-Yarn 4 via `packageManager` in `package.json` (`corepack enable` if needed). For `predemo` / `demo`, check out sibling **`composer`** and **`airframe`** next to this repo.
+Yarn 4 via `packageManager` in `package.json` (`corepack enable` if needed). `predemo` / `demo` need **`composer`** and **`airframe`** available (registry or local checkouts).
 
 ```bash
 yarn install
